@@ -1,0 +1,14 @@
+# Dependencies & build output
+node_modules/
+dist/
+src/generated/prisma/
+
+# Environment variables (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Generated uploads & coverage
+uploads/
+coverage/
+*.log
