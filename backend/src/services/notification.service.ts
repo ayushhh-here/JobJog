@@ -1,0 +1,107 @@
+/** Optional SMTP confirmation. A delivery failure must not undo an application. */
+import nodemailer from 'nodemailer';
+
+const port = Number(process.env['SMTP_PORT'] ?? 587);
+const transporter = nodemailer.createTransport({
+  host: process.env['SMTP_HOST'] ?? 'smtp.gmail.com',
+  port,
+  secure: port === 465,
+  auth: {
+    user: process.env['SMTP_USER'] ?? '',
+    pass: process.env['SMTP_PASS'] ?? '',
+  },
+});
+
+function buildApplicationHtml(jobTitle: string, matchScore: number): string {
+  // The job title comes from a recruiter. Render it as text inside the email.
+  const title = jobTitle.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const scoreColor =
+    matchScore >= 80 ? '#22c55e' : matchScore >= 60 ? '#f59e0b' : '#ef4444';
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Application Confirmed — JobJog</title>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;font-family:'Segoe UI',Arial,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f1f5f9;padding:40px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0"
+               style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+          <!-- Header -->
+          <tr>
+            <td style="background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);padding:36px 40px;text-align:center;">
+              <h1 style="margin:0;color:#ffffff;font-size:26px;font-weight:700;">🎓 JobJog</h1>
+              <p style="margin:8px 0 0;color:rgba(255,255,255,0.85);font-size:14px;">Campus Placement & Recruitment Portal</p>
+            </td>
+          </tr>
+          <!-- Content Body -->
+          <tr>
+            <td style="padding:40px;">
+              <h2 style="margin:0 0 16px;color:#1e293b;font-size:22px;font-weight:600;">✅ Application Submitted!</h2>
+              <p style="margin:0 0 24px;color:#475569;font-size:15px;line-height:1.6;">
+                Your application has been received and is now available in the recruiter's applicant pipeline.
+              </p>
+              <!-- Job Detail Card -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0"
+                     style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:28px;">
+                <tr>
+                  <td style="padding:20px;">
+                    <p style="margin:0 0 4px;color:#94a3b8;font-size:12px;font-weight:600;text-transform:uppercase;">Position</p>
+                    <p style="margin:0;color:#1e293b;font-size:18px;font-weight:700;">${title}</p>
+                  </td>
+                </tr>
+              </table>
+              <!-- Match Score -->
+              <table role="presentation" cellspacing="0" cellpadding="0" style="margin-bottom:28px;">
+                <tr>
+                  <td style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:20px 28px;text-align:center;">
+                    <p style="margin:0 0 4px;color:#94a3b8;font-size:12px;font-weight:600;text-transform:uppercase;">Calculated Match Score</p>
+                    <p style="margin:0;font-size:44px;font-weight:800;color:${scoreColor};">${matchScore}%</p>
+                  </td>
+                </tr>
+              </table>
+              <p style="color:#64748b;font-size:13px;line-height:1.6;">
+                You will receive a notification if the recruiter shortlists your profile for direct chat and interviews.
+              </p>
+            </td>
+          </tr>
+          <!-- Footer -->
+          <tr>
+            <td style="background:#f8fafc;padding:20px 40px;border-top:1px solid #e2e8f0;text-align:center;">
+              <p style="margin:0;color:#94a3b8;font-size:12px;">© JobJog · Automated Campus Placement Platform</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+  `.trim();
+}
+
+export async function sendApplicationConfirmation(
+  studentEmail: string,
+  jobTitle: string,
+  matchScore: number,
+): Promise<void> {
+  if (!process.env['SMTP_USER'] || !process.env['SMTP_PASS']) {
+    console.warn('[Notification] SMTP credentials not set — skipping email dispatch.');
+    return;
+  }
+  try {
+    await transporter.sendMail({
+      from: `"JobJog" <${process.env['SMTP_USER']}>`,
+      to: studentEmail,
+      subject: `✅ Application Confirmed: ${jobTitle} — JobJog`,
+      html: buildApplicationHtml(jobTitle, matchScore),
+      text: `JobJog — Application Confirmed for ${jobTitle}. Your match score: ${matchScore}%. Track status on your dashboard.`,
+    });
+  } catch (error) {
+    console.error('[Notification] Failed to send confirmation email:', error);
+  }
+}
