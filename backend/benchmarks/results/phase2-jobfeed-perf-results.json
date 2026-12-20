@@ -1,0 +1,1096 @@
+{
+  "auditTimestamp": "2026-12-15T13:58:09.336Z",
+  "environment": {
+    "os": "win32 10.0.26300",
+    "cpuModel": "Intel(R) Core(TM) Ultra 5 125H",
+    "cpuCores": 18,
+    "nodeVersion": "v24.15.0",
+    "databaseTarget": "Remote Supabase PostgreSQL (WAN TLS Pooler)",
+    "redisTarget": "Remote Cloud Redis (WAN TLS)",
+    "defaultPoolSizeAtStart": 1
+  },
+  "datasetAndPayload": {
+    "seededJobs": 200,
+    "activeJobsReturnedInFeed": 181,
+    "seededApplications": 500,
+    "uncompressedResponseBytes": 95162,
+    "compressedRedisPayloadBytes": 5947,
+    "compressionReductionPct": 93.75,
+    "gzipHeaderWireBytes": 5947,
+    "gzipSinglePassDecompressOk": true,
+    "contentEncodingForGzipClient": "gzip",
+    "contentEncodingForPlainClient": null,
+    "varyHeader": "Origin, Accept-Encoding"
+  },
+  "correctnessAndInvalidation": {
+    "dbSource": "database",
+    "primeSource": "database",
+    "warmPlainSource": "cache",
+    "warmGzipSource": "cache",
+    "shapeAndParityMatches": true,
+    "epochs": {
+      "start": 0,
+      "afterPatch": 1,
+      "afterApply": 2,
+      "afterDelete": 3
+    },
+    "invalidatedOnPatch": true,
+    "applyStatus": 201,
+    "invalidatedOnApply": true,
+    "deleteStatus": 200,
+    "invalidatedOnDelete": true,
+    "singleflightStorm10Concurrent": {
+      "allHttp200": true,
+      "metrics": {
+        "cacheHits": 0,
+        "cacheMisses": 10,
+        "singleflightCoalesced": 9,
+        "dbFallbacks": 0,
+        "staleFillPrevented": 0,
+        "lastCompressedPayloadBytes": 5951,
+        "lastUncompressedPayloadBytes": 95170
+      }
+    },
+    "redisOutageFallback": {
+      "httpStatus": 200,
+      "source": "database",
+      "itemCount": 181,
+      "latencyMs": 1191.12,
+      "dbFallbacksCount": 1
+    }
+  },
+  "benchmarks": {
+    "preBenchWarmSource": "cache",
+    "repeatsPerMode": 5,
+    "concurrency1": {
+      "durationSecPerRun": 5,
+      "dbRuns": [
+        {
+          "runIndex": 1,
+          "mode": "db_uncached",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 5,
+          "total2xx": 5,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 1,
+          "throughputBytesPerSecMean": 96096,
+          "latencyMs": {
+            "min": 837,
+            "mean": 879.2,
+            "p50": 866,
+            "p95": 961.95,
+            "p97_5": 961,
+            "p99": 961,
+            "max": 961
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 2,
+          "mode": "db_uncached",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 5,
+          "total2xx": 5,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 1,
+          "throughputBytesPerSecMean": 96096,
+          "latencyMs": {
+            "min": 871,
+            "mean": 967.2,
+            "p50": 880,
+            "p95": 1315.28,
+            "p97_5": 1315,
+            "p99": 1315,
+            "max": 1315
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 3,
+          "mode": "db_uncached",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 5,
+          "total2xx": 5,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 1,
+          "throughputBytesPerSecMean": 96096,
+          "latencyMs": {
+            "min": 865,
+            "mean": 923.6,
+            "p50": 871,
+            "p95": 1129.42,
+            "p97_5": 1129,
+            "p99": 1129,
+            "max": 1129
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 4,
+          "mode": "db_uncached",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 5,
+          "total2xx": 5,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 1,
+          "throughputBytesPerSecMean": 96096,
+          "latencyMs": {
+            "min": 851,
+            "mean": 926.2,
+            "p50": 877,
+            "p95": 1104.18,
+            "p97_5": 1104,
+            "p99": 1104,
+            "max": 1104
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 5,
+          "mode": "db_uncached",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 5,
+          "total2xx": 5,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 1,
+          "throughputBytesPerSecMean": 96096,
+          "latencyMs": {
+            "min": 864,
+            "mean": 931.8,
+            "p50": 888,
+            "p95": 1146.23,
+            "p97_5": 1146,
+            "p99": 1146,
+            "max": 1146
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        }
+      ],
+      "pool1Runs": [
+        {
+          "runIndex": 1,
+          "mode": "redis_pool1",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 49,
+          "total2xx": 49,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 9.81,
+          "throughputBytesPerSecMean": 941977.6,
+          "latencyMs": {
+            "min": 88,
+            "mean": 100.94,
+            "p50": 97,
+            "p95": 115.13,
+            "p97_5": 126,
+            "p99": 168,
+            "max": 168
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 50,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 2,
+          "mode": "redis_pool1",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 47,
+          "total2xx": 47,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 9.4,
+          "throughputBytesPerSecMean": 903475.2,
+          "latencyMs": {
+            "min": 80,
+            "mean": 106.24,
+            "p50": 100,
+            "p95": 145.03,
+            "p97_5": 148,
+            "p99": 173,
+            "max": 173
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 48,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 3,
+          "mode": "redis_pool1",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 49,
+          "total2xx": 49,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 9.81,
+          "throughputBytesPerSecMean": 941977.6,
+          "latencyMs": {
+            "min": 82,
+            "mean": 100.98,
+            "p50": 96,
+            "p95": 125.57,
+            "p97_5": 140,
+            "p99": 155,
+            "max": 155
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 50,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 4,
+          "mode": "redis_pool1",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 49,
+          "total2xx": 49,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 9.81,
+          "throughputBytesPerSecMean": 942028.8,
+          "latencyMs": {
+            "min": 82,
+            "mean": 101.56,
+            "p50": 99,
+            "p95": 132.5,
+            "p97_5": 135,
+            "p99": 158,
+            "max": 158
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 50,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 5,
+          "mode": "redis_pool1",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 48,
+          "total2xx": 48,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 9.6,
+          "throughputBytesPerSecMean": 922726.4,
+          "latencyMs": {
+            "min": 83,
+            "mean": 103.75,
+            "p50": 99,
+            "p95": 136.46,
+            "p97_5": 152,
+            "p99": 232,
+            "max": 232
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 49,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        }
+      ],
+      "pool4Runs": [
+        {
+          "runIndex": 1,
+          "mode": "redis_pool4",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 49,
+          "total2xx": 49,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 9.81,
+          "throughputBytesPerSecMean": 941977.6,
+          "latencyMs": {
+            "min": 83,
+            "mean": 100.47,
+            "p50": 96,
+            "p95": 129.53,
+            "p97_5": 134,
+            "p99": 147,
+            "max": 147
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 50,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 2,
+          "mode": "redis_pool4",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 41,
+          "total2xx": 41,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 8.2,
+          "throughputBytesPerSecMean": 788198.4,
+          "latencyMs": {
+            "min": 89,
+            "mean": 121.83,
+            "p50": 103,
+            "p95": 202.41,
+            "p97_5": 286,
+            "p99": 337,
+            "max": 337
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 42,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 3,
+          "mode": "redis_pool4",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 52,
+          "total2xx": 52,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 10.4,
+          "throughputBytesPerSecMean": 999680,
+          "latencyMs": {
+            "min": 81,
+            "mean": 95.2,
+            "p50": 90,
+            "p95": 150.16,
+            "p97_5": 160,
+            "p99": 181,
+            "max": 181
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 53,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 4,
+          "mode": "redis_pool4",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 50,
+          "total2xx": 50,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 10,
+          "throughputBytesPerSecMean": 961177.6,
+          "latencyMs": {
+            "min": 82,
+            "mean": 98.62,
+            "p50": 96,
+            "p95": 123.44,
+            "p97_5": 129,
+            "p99": 175,
+            "max": 175
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 51,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 5,
+          "mode": "redis_pool4",
+          "connections": 1,
+          "durationSec": 5,
+          "requestsTotal": 50,
+          "total2xx": 50,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 10,
+          "throughputBytesPerSecMean": 961177.6,
+          "latencyMs": {
+            "min": 81,
+            "mean": 98.92,
+            "p50": 94,
+            "p95": 116.98,
+            "p97_5": 183,
+            "p99": 237,
+            "max": 237
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 51,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        }
+      ],
+      "dbAggregate": {
+        "repeats": 5,
+        "medianOfMeansMs": 926.2,
+        "medianOfP50Ms": 877,
+        "medianOfP95Ms": 1129.42,
+        "medianOfP99Ms": 1129,
+        "medianReqPerSec": 1,
+        "meanReqPerSec": 1,
+        "totalRequestsAcrossRuns": 25,
+        "total2xxAcrossRuns": 25,
+        "totalNon2xxAcrossRuns": 0,
+        "totalErrorsAcrossRuns": 0,
+        "totalTimeoutsAcrossRuns": 0,
+        "totalCacheHits": 0,
+        "totalCacheMisses": 0,
+        "totalSingleflightCoalesced": 0,
+        "totalDbFallbacks": 0,
+        "totalStaleFillPrevented": 0
+      },
+      "pool1Aggregate": {
+        "repeats": 5,
+        "medianOfMeansMs": 101.56,
+        "medianOfP50Ms": 99,
+        "medianOfP95Ms": 132.5,
+        "medianOfP99Ms": 168,
+        "medianReqPerSec": 9.81,
+        "meanReqPerSec": 9.69,
+        "totalRequestsAcrossRuns": 242,
+        "total2xxAcrossRuns": 242,
+        "totalNon2xxAcrossRuns": 0,
+        "totalErrorsAcrossRuns": 0,
+        "totalTimeoutsAcrossRuns": 0,
+        "totalCacheHits": 247,
+        "totalCacheMisses": 0,
+        "totalSingleflightCoalesced": 0,
+        "totalDbFallbacks": 0,
+        "totalStaleFillPrevented": 0
+      },
+      "pool4Aggregate": {
+        "repeats": 5,
+        "medianOfMeansMs": 98.92,
+        "medianOfP50Ms": 96,
+        "medianOfP95Ms": 129.53,
+        "medianOfP99Ms": 181,
+        "medianReqPerSec": 10,
+        "meanReqPerSec": 9.68,
+        "totalRequestsAcrossRuns": 242,
+        "total2xxAcrossRuns": 242,
+        "totalNon2xxAcrossRuns": 0,
+        "totalErrorsAcrossRuns": 0,
+        "totalTimeoutsAcrossRuns": 0,
+        "totalCacheHits": 247,
+        "totalCacheMisses": 0,
+        "totalSingleflightCoalesced": 0,
+        "totalDbFallbacks": 0,
+        "totalStaleFillPrevented": 0
+      },
+      "pool1VsDb": {
+        "medianP50ReductionPct": 88.71,
+        "medianP95ReductionPct": 88.27,
+        "medianP99ReductionPct": 85.12,
+        "throughputMultiplierMedianReqPerSec": 9.81,
+        "throughputIncreasePct": 881
+      },
+      "pool4VsDb": {
+        "medianP50ReductionPct": 89.05,
+        "medianP95ReductionPct": 88.53,
+        "medianP99ReductionPct": 83.97,
+        "throughputMultiplierMedianReqPerSec": 10,
+        "throughputIncreasePct": 900
+      }
+    },
+    "concurrency10": {
+      "durationSecPerRun": 8,
+      "dbRuns": [
+        {
+          "runIndex": 1,
+          "mode": "db_uncached",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 66,
+          "total2xx": 66,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 8.25,
+          "throughputBytesPerSecMean": 793024,
+          "latencyMs": {
+            "min": 854,
+            "mean": 1151.32,
+            "p50": 988,
+            "p95": 1840.53,
+            "p97_5": 1844,
+            "p99": 1857,
+            "max": 1857
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 2,
+          "mode": "db_uncached",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 76,
+          "total2xx": 76,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 9.5,
+          "throughputBytesPerSecMean": 913184,
+          "latencyMs": {
+            "min": 838,
+            "mean": 1003.52,
+            "p50": 960,
+            "p95": 1313.58,
+            "p97_5": 1314,
+            "p99": 1318,
+            "max": 1318
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 3,
+          "mode": "db_uncached",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 72,
+          "total2xx": 72,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 9,
+          "throughputBytesPerSecMean": 865152,
+          "latencyMs": {
+            "min": 860,
+            "mean": 1042.24,
+            "p50": 977,
+            "p95": 1354.33,
+            "p97_5": 1392,
+            "p99": 1407,
+            "max": 1407
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 4,
+          "mode": "db_uncached",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 68,
+          "total2xx": 68,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 8.5,
+          "throughputBytesPerSecMean": 817056,
+          "latencyMs": {
+            "min": 886,
+            "mean": 1132.68,
+            "p50": 1020,
+            "p95": 1765.77,
+            "p97_5": 1838,
+            "p99": 1850,
+            "max": 1850
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 5,
+          "mode": "db_uncached",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 70,
+          "total2xx": 70,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 8.75,
+          "throughputBytesPerSecMean": 841120,
+          "latencyMs": {
+            "min": 909,
+            "mean": 1069.19,
+            "p50": 1040,
+            "p95": 1295.28,
+            "p97_5": 1326,
+            "p99": 1341,
+            "max": 1341
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        }
+      ],
+      "pool1Runs": [
+        {
+          "runIndex": 1,
+          "mode": "redis_pool1",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 534,
+          "total2xx": 534,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 66.75,
+          "throughputBytesPerSecMean": 6416896,
+          "latencyMs": {
+            "min": 83,
+            "mean": 148.94,
+            "p50": 112,
+            "p95": 317.79,
+            "p97_5": 498,
+            "p99": 952,
+            "max": 2532
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 542,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 1,
+            "dbFallbacks": 2,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 2,
+          "mode": "redis_pool1",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 729,
+          "total2xx": 729,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 91.13,
+          "throughputBytesPerSecMean": 8759040,
+          "latencyMs": {
+            "min": 81,
+            "mean": 108.6,
+            "p50": 103,
+            "p95": 150.34,
+            "p97_5": 160,
+            "p99": 171,
+            "max": 250
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 739,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 3,
+          "mode": "redis_pool1",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 666,
+          "total2xx": 666,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 83.25,
+          "throughputBytesPerSecMean": 8002304,
+          "latencyMs": {
+            "min": 81,
+            "mean": 119.58,
+            "p50": 112,
+            "p95": 169.85,
+            "p97_5": 184,
+            "p99": 232,
+            "max": 290
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 676,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 4,
+          "mode": "redis_pool1",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 723,
+          "total2xx": 723,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 90.38,
+          "throughputBytesPerSecMean": 8687616,
+          "latencyMs": {
+            "min": 80,
+            "mean": 109.54,
+            "p50": 104,
+            "p95": 146.15,
+            "p97_5": 172,
+            "p99": 240,
+            "max": 250
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 733,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 5,
+          "mode": "redis_pool1",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 674,
+          "total2xx": 674,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 84.25,
+          "throughputBytesPerSecMean": 8098816,
+          "latencyMs": {
+            "min": 82,
+            "mean": 117.7,
+            "p50": 111,
+            "p95": 162.22,
+            "p97_5": 190,
+            "p99": 280,
+            "max": 311
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 684,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        }
+      ],
+      "pool4Runs": [
+        {
+          "runIndex": 1,
+          "mode": "redis_pool4",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 733,
+          "total2xx": 733,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 91.63,
+          "throughputBytesPerSecMean": 8807168,
+          "latencyMs": {
+            "min": 81,
+            "mean": 108.33,
+            "p50": 105,
+            "p95": 136.35,
+            "p97_5": 146,
+            "p99": 157,
+            "max": 193
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 743,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 2,
+          "mode": "redis_pool4",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 680,
+          "total2xx": 680,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 85,
+          "throughputBytesPerSecMean": 8170496,
+          "latencyMs": {
+            "min": 85,
+            "mean": 116.22,
+            "p50": 112,
+            "p95": 153.72,
+            "p97_5": 182,
+            "p99": 205,
+            "max": 239
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 690,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 3,
+          "mode": "redis_pool4",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 695,
+          "total2xx": 695,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 86.88,
+          "throughputBytesPerSecMean": 8351488,
+          "latencyMs": {
+            "min": 81,
+            "mean": 113.53,
+            "p50": 111,
+            "p95": 146.16,
+            "p97_5": 152,
+            "p99": 187,
+            "max": 203
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 705,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 4,
+          "mode": "redis_pool4",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 724,
+          "total2xx": 724,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 90.5,
+          "throughputBytesPerSecMean": 8699136,
+          "latencyMs": {
+            "min": 80,
+            "mean": 109.4,
+            "p50": 106,
+            "p95": 143.27,
+            "p97_5": 153,
+            "p99": 184,
+            "max": 208
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 734,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        },
+        {
+          "runIndex": 5,
+          "mode": "redis_pool4",
+          "connections": 10,
+          "durationSec": 8,
+          "requestsTotal": 769,
+          "total2xx": 769,
+          "non2xx": 0,
+          "errors": 0,
+          "timeouts": 0,
+          "reqPerSecMean": 96.13,
+          "throughputBytesPerSecMean": 9238528,
+          "latencyMs": {
+            "min": 76,
+            "mean": 103.46,
+            "p50": 101,
+            "p95": 133.24,
+            "p97_5": 144,
+            "p99": 164,
+            "max": 182
+          },
+          "cacheMetricsDelta": {
+            "cacheHits": 779,
+            "cacheMisses": 0,
+            "singleflightCoalesced": 0,
+            "dbFallbacks": 0,
+            "staleFillPrevented": 0
+          }
+        }
+      ],
+      "dbAggregate": {
+        "repeats": 5,
+        "medianOfMeansMs": 1069.19,
+        "medianOfP50Ms": 988,
+        "medianOfP95Ms": 1354.33,
+        "medianOfP99Ms": 1407,
+        "medianReqPerSec": 8.75,
+        "meanReqPerSec": 8.8,
+        "totalRequestsAcrossRuns": 352,
+        "total2xxAcrossRuns": 352,
+        "totalNon2xxAcrossRuns": 0,
+        "totalErrorsAcrossRuns": 0,
+        "totalTimeoutsAcrossRuns": 0,
+        "totalCacheHits": 0,
+        "totalCacheMisses": 0,
+        "totalSingleflightCoalesced": 0,
+        "totalDbFallbacks": 0,
+        "totalStaleFillPrevented": 0
+      },
+      "pool1Aggregate": {
+        "repeats": 5,
+        "medianOfMeansMs": 117.7,
+        "medianOfP50Ms": 111,
+        "medianOfP95Ms": 162.22,
+        "medianOfP99Ms": 240,
+        "medianReqPerSec": 84.25,
+        "meanReqPerSec": 83.15,
+        "totalRequestsAcrossRuns": 3326,
+        "total2xxAcrossRuns": 3326,
+        "totalNon2xxAcrossRuns": 0,
+        "totalErrorsAcrossRuns": 0,
+        "totalTimeoutsAcrossRuns": 0,
+        "totalCacheHits": 3374,
+        "totalCacheMisses": 0,
+        "totalSingleflightCoalesced": 1,
+        "totalDbFallbacks": 2,
+        "totalStaleFillPrevented": 0
+      },
+      "pool4Aggregate": {
+        "repeats": 5,
+        "medianOfMeansMs": 109.4,
+        "medianOfP50Ms": 106,
+        "medianOfP95Ms": 143.27,
+        "medianOfP99Ms": 184,
+        "medianReqPerSec": 90.5,
+        "meanReqPerSec": 90.03,
+        "totalRequestsAcrossRuns": 3601,
+        "total2xxAcrossRuns": 3601,
+        "totalNon2xxAcrossRuns": 0,
+        "totalErrorsAcrossRuns": 0,
+        "totalTimeoutsAcrossRuns": 0,
+        "totalCacheHits": 3651,
+        "totalCacheMisses": 0,
+        "totalSingleflightCoalesced": 0,
+        "totalDbFallbacks": 0,
+        "totalStaleFillPrevented": 0
+      },
+      "pool1VsDb": {
+        "medianP50ReductionPct": 88.77,
+        "medianP95ReductionPct": 88.02,
+        "medianP99ReductionPct": 82.94,
+        "throughputMultiplierMedianReqPerSec": 9.63,
+        "throughputIncreasePct": 862.86
+      },
+      "pool4VsDb": {
+        "medianP50ReductionPct": 89.27,
+        "medianP95ReductionPct": 89.42,
+        "medianP99ReductionPct": 86.92,
+        "throughputMultiplierMedianReqPerSec": 10.34,
+        "throughputIncreasePct": 934.29
+      }
+    }
+  }
+}
