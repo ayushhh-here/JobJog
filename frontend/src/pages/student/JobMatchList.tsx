@@ -2,9 +2,10 @@
  * Render the ranked jobs passed in by the dashboard.
  * The server checks the score again on Apply.
  */
+import { useMemo, useState } from 'react';
 import {
   Briefcase, CheckCircle, Loader2, ChevronRight, Info, Building2, BookOpen,
-  MessageSquare,
+  MessageSquare, Search, ArrowUpDown,
 } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import CircularProgress from '../../components/CircularProgress';
@@ -30,6 +31,29 @@ export default function JobMatchList({
   onViewDetails: (m: MatchedJob) => void;
   onOpenChat?: (conversationId?: string) => void;
 }) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<'score' | 'experience'>('score');
+
+  const visibleMatches = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = q
+      ? matches.filter((m) => {
+          const company = m.job.recruiter?.recruiterProfile?.companyName ?? '';
+          return (
+            m.job.title.toLowerCase().includes(q) ||
+            company.toLowerCase().includes(q) ||
+            m.job.requiredSkills.some((s) => s.toLowerCase().includes(q))
+          );
+        })
+      : matches;
+
+    return [...filtered].sort((a, b) =>
+      sortBy === 'experience'
+        ? a.job.minExperience - b.job.minExperience || b.matchScore - a.matchScore
+        : b.matchScore - a.matchScore
+    );
+  }, [matches, searchQuery, sortBy]);
+
   // Skeleton loading placeholder
   if (loadingMatches) {
     return (
@@ -61,7 +85,40 @@ export default function JobMatchList({
 
   return (
     <div className="space-y-4">
-      {matches.map((jobMatch, idx) => {
+      <div className="flex flex-col sm:flex-row gap-2.5">
+        <div className="relative flex-1">
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search by role, company, or skill..."
+            className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/15"
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => setSortBy((prev) => (prev === 'score' ? 'experience' : 'score'))}
+          className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors"
+        >
+          <ArrowUpDown size={13} className="text-indigo-500" />
+          Sort: {sortBy === 'score' ? 'Best Match' : 'Lowest Exp'}
+        </button>
+      </div>
+
+      {visibleMatches.length === 0 ? (
+        <div className="text-center py-10 border border-dashed border-slate-200 rounded-xl">
+          <p className="text-sm font-semibold text-slate-600">No jobs match "{searchQuery}"</p>
+          <button
+            type="button"
+            onClick={() => setSearchQuery('')}
+            className="mt-2 text-xs font-semibold text-indigo-600 hover:underline"
+          >
+            Clear search
+          </button>
+        </div>
+      ) : (
+        visibleMatches.map((jobMatch, idx) => {
         const { matchScore, job, applicationStatus, conversationId } = jobMatch;
         const { matched, missing } = analyzeSkillGap(job.requiredSkills, profile?.parsedSkills ?? []);
         const isApplied = appliedJobs.has(job.id);
@@ -198,7 +255,7 @@ export default function JobMatchList({
             </div>
           </div>
         );
-      })}
+      }))}
     </div>
   );
 }

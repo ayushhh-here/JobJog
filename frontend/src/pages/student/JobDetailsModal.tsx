@@ -1,9 +1,10 @@
 /** Compare one job's requirements with the student's profile and show the available next action. */
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   FileText, Zap, Briefcase, CheckCircle, Loader2, ChevronRight, Info, Building2, X,
-  Award, MessageSquare,
+  Award, MessageSquare, Copy, Check,
 } from 'lucide-react';
+import toast from 'react-hot-toast';
 import { cn } from '../../lib/cn';
 import CircularProgress from '../../components/CircularProgress';
 import { type StudentProfile, type MatchedJob } from './types';
@@ -27,6 +28,7 @@ export default function JobDetailsModal({
   onOpenChat?: (conversationId?: string) => void;
 }) {
   const { matchScore, job, applicationStatus, conversationId } = match;
+  const [copied, setCopied] = useState(false);
   const isApplied   = appliedJobs.has(job.id);
   const canApply    = matchScore >= 50 && !isApplied;
   const company     = job.recruiter?.recruiterProfile?.companyName;
@@ -192,6 +194,22 @@ export default function JobDetailsModal({
           >
             {applying === job.id ? <Loader2 size={16} className="animate-spin" /> : isApplied ? <CheckCircle size={16} /> : <ChevronRight size={16} />}
             {isApplied ? 'Already Applied' : matchScore >= 50 ? 'Apply Now' : 'Score Below Threshold (50%)'}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const summary = `${job.title}${company ? ` at ${company}` : ''} | Match: ${matchScore}% | Skills: ${job.requiredSkills.join(', ')}`;
+              void navigator.clipboard.writeText(summary).then(() => {
+                setCopied(true);
+                toast.success('Job summary copied');
+                setTimeout(() => setCopied(false), 2000);
+              });
+            }}
+            className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-slate-200 text-slate-600 bg-white hover:bg-slate-50 text-sm font-semibold transition-colors"
+            title="Copy job summary"
+          >
+            {copied ? <Check size={15} className="text-emerald-600" /> : <Copy size={15} />}
+            {copied ? 'Copied' : 'Copy'}
           </button>
           <button
             onClick={onClose}
