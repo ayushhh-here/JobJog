@@ -237,6 +237,7 @@ export default function Auth() {
                 <button
                   type="button"
                   onClick={() => setShowPass((v) => !v)}
+                  aria-label={showPass ? 'Hide password' : 'Show password'}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
                 >
                   {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -276,7 +277,11 @@ export default function Auth() {
             <p className="text-slate-500 text-sm">
               {tab === 'login' ? "Don't have an account?" : 'Already registered?'}{' '}
               <button
-                onClick={() => setTab(tab === 'login' ? 'register' : 'login')}
+                onClick={() => {
+                  setTab(tab === 'login' ? 'register' : 'login');
+                  setPassword('');
+                  setShowPass(false);
+                }}
                 className="text-indigo-600 font-semibold hover:underline"
               >
                 {tab === 'login' ? 'Sign Up' : 'Sign In'}

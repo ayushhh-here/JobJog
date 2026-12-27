@@ -58,6 +58,8 @@ api.interceptors.response.use(
       if (status === 401 && !isAuthEndpoint) {
         useAuthStore.getState().logout();
         toast.error('Session expired. Please sign in again.');
+      } else if (!error.response && error.code !== 'ERR_CANCELED') {
+        toast.error('Unable to reach the server. Please check your connection.');
       } else if (status !== undefined && status >= 500) {
         // Global 500 handler: display server message or fallback notification
         const serverMessage =
