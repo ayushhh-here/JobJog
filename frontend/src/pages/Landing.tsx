@@ -168,6 +168,27 @@ export default function Landing() {
           ))}
         </div>
 
+        {/* Footer */}
+        <footer className="mt-12 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <span>© {new Date().getFullYear()} JobJog · Campus Placement &amp; ATS Portal</span>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => navigate('/auth')}
+              className="hover:text-indigo-600 font-medium transition-colors"
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/auth')}
+              className="hover:text-indigo-600 font-medium transition-colors"
+            >
+              Get Started
+            </button>
+          </div>
+        </footer>
+
       </div>
     </div>
   );
