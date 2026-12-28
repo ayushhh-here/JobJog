@@ -21,7 +21,7 @@ export default function RecruiterSidebar({ activeView, setActiveView, jobCount, 
   ];
 
   return (
-    <aside className="w-56 shrink-0 hidden lg:flex flex-col gap-3 sticky top-24 self-start animate-slide-in-left">
+    <aside className="w-56 shrink-0 hidden lg:flex flex-col gap-3 sticky top-24 self-start max-h-[calc(100vh-7rem)] overflow-y-auto no-scrollbar animate-slide-in-left">
 
       {/* Recruiter Identity Card */}
       <div className="enterprise-card p-5 flex flex-col items-center text-center gap-3">

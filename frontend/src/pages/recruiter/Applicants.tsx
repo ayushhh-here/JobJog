@@ -3,7 +3,7 @@
  * JobPostings uses the same ApplicantRow for one job.
  */
 import { useMemo } from 'react';
-import { Users, Loader2, RefreshCw, Search, AlertCircle, Target } from 'lucide-react';
+import { Users, Loader2, RefreshCw, Search, AlertCircle, Target, Download } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { type RecruiterData } from './useRecruiterData';
 import ApplicantRow from './ApplicantRow';
@@ -40,6 +40,29 @@ export default function Applicants({ jobCount, applicants, applicantActions, ana
     );
   }, [allApplicants, applicantsSearch, statusFilter]);
 
+  const exportCsv = () => {
+    if (filteredApplicants.length === 0) return;
+    const escape = (val: string | number) => `"${String(val).replace(/"/g, '""')}"`;
+    const headers = ['Name', 'Email', 'College', 'CGPA', 'Match Score', 'Status', 'Skills'];
+    const rows = filteredApplicants.map((a) => [
+      `${a.student.firstName} ${a.student.lastName}`,
+      a.student.user.email,
+      a.student.college,
+      a.student.cgpa.toFixed(2),
+      `${a.matchScore}%`,
+      a.status,
+      a.student.parsedSkills.join('; '),
+    ]);
+    const csv = [headers, ...rows].map((row) => row.map(escape).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'jobjog-applicants.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-5 animate-view-enter">
       <div className="section-header">
@@ -53,19 +76,32 @@ export default function Applicants({ jobCount, applicants, applicantActions, ana
             </h1>
             <p className="text-slate-500 mt-0.5 text-sm">Every candidate who applied to your postings, AI-ranked</p>
           </div>
-          <button
-            onClick={refresh}
-            disabled={loadingAll}
-            className="p-2 rounded-xl border border-slate-200 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
-          >
-            <RefreshCw size={15} className={loadingAll ? 'animate-spin' : ''} />
-          </button>
+          <div className="flex items-center gap-2">
+            {allLoaded && filteredApplicants.length > 0 && (
+              <button
+                type="button"
+                onClick={exportCsv}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+              >
+                <Download size={14} />
+                Export CSV
+              </button>
+            )}
+            <button
+              onClick={refresh}
+              disabled={loadingAll}
+              className="p-2 rounded-xl border border-slate-200 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+              aria-label="Refresh applicants"
+            >
+              <RefreshCw size={15} className={loadingAll ? 'animate-spin' : ''} />
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Summary KPI Strip */}
       {!loadingAll && allLoaded && (
-        <div className="grid grid-cols-3 gap-4 animate-view-enter">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 animate-view-enter">
           {[
             { label: 'Total Applicants', value: allApplicants.length, icon: <Users size={16} className="text-indigo-600" />, bg: 'bg-indigo-50' },
             { label: 'Avg Match Score',  value: `${analytics.avgScore}%`, icon: <Target size={16} className="text-emerald-600" />, bg: 'bg-emerald-50' },

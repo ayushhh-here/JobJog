@@ -31,7 +31,7 @@ export default function StudentSidebar({
   uploading, fileRef, handleUpload,
 }: Props) {
   return (
-    <aside className="w-56 shrink-0 hidden lg:flex flex-col gap-3 sticky top-24 self-start animate-slide-in-left">
+    <aside className="w-56 shrink-0 hidden lg:flex flex-col gap-3 sticky top-24 self-start max-h-[calc(100vh-7rem)] overflow-y-auto no-scrollbar animate-slide-in-left">
 
       {/* Profile Card */}
       <div className="enterprise-card p-5 flex flex-col items-center text-center gap-3">
@@ -48,9 +48,9 @@ export default function StudentSidebar({
           </div>
         ) : (
           <>
-            <div>
-              <p className="text-sm font-bold text-slate-900">{displayName}</p>
-              <p className="text-xs text-slate-400 mt-0.5 truncate max-w-[180px]">{profile?.college ?? 'College not set'}</p>
+            <div className="w-full min-w-0">
+              <p className="text-sm font-bold text-slate-900 truncate">{displayName}</p>
+              <p className="text-xs text-slate-400 mt-0.5 truncate max-w-[180px] mx-auto">{profile?.college ?? 'College not set'}</p>
             </div>
             <div className="flex items-center gap-2 flex-wrap justify-center">
               <span className="px-2.5 py-1 bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold rounded-full">
