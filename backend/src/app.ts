@@ -14,7 +14,11 @@ import chatRoutes from './routes/chat.routes.js';
 import notificationRoutes from './routes/notification.routes.js';
 
 const app = express();
-const allowedOrigins = ['http://localhost:5173', process.env['FRONTEND_URL']];
+const envOrigins = [process.env['FRONTEND_URL'], process.env['CLIENT_URL']]
+  .flatMap((value) => (value ? value.split(',') : []))
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+const allowedOrigins = ['http://localhost:5173', 'http://127.0.0.1:5173', ...envOrigins];
 
 // Use the client IP behind Render's proxy so visitors have separate rate limits.
 app.set('trust proxy', 1);
@@ -23,7 +27,9 @@ app.use(cors({
   credentials: true,
   origin(origin, callback) {
     // Health checks and other non-browser clients may omit Origin.
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
+      return callback(null, true);
+    }
     callback(new Error(`CORS Error: Origin ${origin} not permitted.`));
   },
 }));
@@ -38,6 +44,8 @@ app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
     timestamp: new Date().toISOString(),
+    uptimeSeconds: Math.round(process.uptime()),
+    environment: process.env['NODE_ENV'] ?? 'development',
     message: 'JobJog Backend API is healthy and operational.',
   });
 });

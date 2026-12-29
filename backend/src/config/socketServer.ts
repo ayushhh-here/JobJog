@@ -80,9 +80,12 @@ function authenticate(socket: Socket, next: (error?: Error) => void) {
 }
 
 export function initSocketServer(httpServer: HttpServer, options: SocketServerOptions = {}): SocketIOServer {
+  const envOrigins = [process.env['FRONTEND_URL'], process.env['CLIENT_URL']]
+    .flatMap((value) => (value ? value.split(',') : []))
+    .map((origin) => origin.trim())
+    .filter(Boolean);
   const allowedOrigins = [
-    process.env['FRONTEND_URL'],
-    process.env['CLIENT_URL'],
+    ...envOrigins,
     'http://localhost:5173',
     'http://127.0.0.1:5173',
     'http://localhost:3000',
