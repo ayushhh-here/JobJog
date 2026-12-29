@@ -32,11 +32,18 @@ export default function NotificationBell({ onOpenChat, className = '' }: Notific
         setIsOpen(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
 
     if (isOpen) {
       document.addEventListener('mousedown', handleClickOutside);
+      window.addEventListener('keydown', handleKeyDown);
     }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen]);
 
   async function handleNotificationClick(notif: AppNotification) {
@@ -97,7 +104,7 @@ export default function NotificationBell({ onOpenChat, className = '' }: Notific
               )}
             </div>
 
-            {unreadCount > 0 && (
+            {unreadCount > 0 ? (
               <button
                 type="button"
                 onClick={handleMarkAllRead}
@@ -107,7 +114,12 @@ export default function NotificationBell({ onOpenChat, className = '' }: Notific
                 <CheckCheck size={13} />
                 Mark all read
               </button>
-            )}
+            ) : notifications.length > 0 ? (
+              <span className="text-[11px] font-medium text-emerald-400/90 flex items-center gap-1">
+                <CheckCheck size={13} />
+                All read
+              </span>
+            ) : null}
           </div>
 
           {/* Filter Bar */}

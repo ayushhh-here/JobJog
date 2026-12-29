@@ -90,6 +90,7 @@ export default function MessageComposer({
           <input
             ref={inputRef}
             type="text"
+            maxLength={1000}
             value={inputValue}
             onChange={handleInputChange}
             onKeyDown={handleKeyDown}
@@ -100,11 +101,19 @@ export default function MessageComposer({
             type="button"
             disabled={!inputValue.trim()}
             onClick={onSend}
+            aria-label="Send message"
             className="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-40 disabled:hover:bg-indigo-600 transition-all shadow-md shadow-indigo-600/30 flex-shrink-0 active:scale-95"
           >
             <Send size={15} />
           </button>
         </div>
+        {inputValue.length > 0 && (
+          <div className="flex justify-end mt-1 px-1">
+            <span className={`text-[10px] ${inputValue.length > 900 ? 'text-amber-400' : 'text-slate-500'}`}>
+              {inputValue.length}/1000
+            </span>
+          </div>
+        )}
       </div>
     </>
   );
