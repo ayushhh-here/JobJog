@@ -4,6 +4,8 @@
 
 **A campus placement platform for students, recruiters and placement teams**
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-jobjog--frontend.vercel.app-4F46E5?style=for-the-badge&logo=vercel&logoColor=white)](https://jobjog-frontend.vercel.app)
+[![CI](https://img.shields.io/github/actions/workflow/status/ayushhh-here/JobJog/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/ayushhh-here/JobJog/actions/workflows/ci.yml)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16+-336791?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org)
 [![Prisma ORM](https://img.shields.io/badge/Prisma-6.x-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io)
 [![Redis](https://img.shields.io/badge/Redis-Upstash-DC382D?style=for-the-badge&logo=redis&logoColor=white)](https://upstash.com)
