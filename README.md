@@ -2,14 +2,7 @@
 
 <div align="center">
 
-<br/>
-
 > **An AI-powered campus placement & ATS platform built with React, Express, PostgreSQL, Redis, BullMQ, and Socket.IO**
-
-[![Live Demo](https://img.shields.io/badge/Live_Demo-jobjog--frontend.vercel.app-4F46E5?style=for-the-badge&logo=vercel&logoColor=white)](https://jobjog-frontend.vercel.app)
-[![JobJog CI](https://github.com/ayushhh-here/JobJog/actions/workflows/ci.yml/badge.svg)](https://github.com/ayushhh-here/JobJog/actions/workflows/ci.yml)
-
-<br/>
 
 </div>
 
@@ -27,9 +20,9 @@ When a student uploads a PDF resume, they should not have to wait for PDF text e
 
 ## Live Preview
 
-| Landing Portal | Auth & Role Onboarding |
-| :---: | :---: |
-| ![JobJog Landing](screenshots/landing.png) | ![JobJog Auth](screenshots/auth.png) |
+| Landing Portal | Auth & Role Onboarding | Student Dashboard |
+| :---: | :---: | :---: |
+| ![JobJog Landing](screenshots/landing.png) | ![JobJog Auth](screenshots/auth.png) | ![JobJog Student Dashboard](screenshots/student-dashboard.png) |
 
 - **Frontend (Vercel):** [jobjog-frontend.vercel.app](https://jobjog-frontend.vercel.app)
 - **Backend API (Render):** [jobjog.onrender.com/api/health](https://jobjog.onrender.com/api/health)
@@ -226,8 +219,12 @@ In real-time chat, both the HTTP `POST` response and the Socket.IO broadcast del
 ## Known Limitations & Roadmap
 
 - Render's free tier spins down after 15 minutes of inactivity, so the first request after idle takes ~30–50s to wake up.
+- Google OAuth SSO, Admin registration, and SMTP confirmation emails are optional and require their respective environment secrets (`GOOGLE_CLIENT_ID`/`SECRET`, `ADMIN_SECRET`, `SMTP_*`) to be active in production.
 - [x] Live deployment on Vercel + Render with Neon Postgres & Upstash Redis
 - [x] GitHub Actions CI for backend & frontend builds and unit tests
+- [ ] Configure Google OAuth 2.0 SSO credentials & `BACKEND_URL` for one-click Google login
+- [ ] Enable SMTP confirmation emails (Nodemailer) and `ADMIN_SECRET` for placement cell onboarding
+- [ ] Seed sample recruiter job postings so new student accounts see matches immediately
 - [ ] Add automated E2E Playwright tests for student apply → recruiter shortlist → chat flow
 - [ ] Add interview slot scheduling inside the recruiter-student chat drawer
 
