@@ -224,7 +224,7 @@ In real-time chat, both the HTTP `POST` response and the Socket.IO broadcast del
 - [x] GitHub Actions CI for backend & frontend builds and unit tests
 - [ ] Configure Google OAuth 2.0 SSO credentials & `BACKEND_URL` for one-click Google login
 - [ ] Enable SMTP confirmation emails (Nodemailer) and `ADMIN_SECRET` for placement cell onboarding
-- [ ] Seed sample recruiter job postings so new student accounts see matches immediately
+- [x] Seed sample recruiter job postings via `npm run prisma:seed` (`backend/prisma/seed.ts`)
 - [ ] Add automated E2E Playwright tests for student apply → recruiter shortlist → chat flow
 - [ ] Add interview slot scheduling inside the recruiter-student chat drawer
 
